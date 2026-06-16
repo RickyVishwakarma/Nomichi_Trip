@@ -15,7 +15,11 @@ const TOOLS: { id: Tool; label: string; hint: string }[] = [
 // the model server-side. Results can be copied; nothing sends automatically.
 export function AIPanel({ leadId }: { leadId: string }) {
   const [active, setActive] = useState<Tool | null>(null);
-  const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const [result, setResult] = useState<{
+    ok: boolean;
+    text: string;
+    source?: "anthropic" | "gemini" | "template";
+  } | null>(null);
   const [copied, setCopied] = useState(false);
   const [isPending, startTransition] = useTransition();
 
@@ -80,11 +84,18 @@ export function AIPanel({ leadId }: { leadId: string }) {
           >
             {result.text}
           </div>
-          {result.ok && (
-            <button onClick={copy} className="btn-ghost mt-3 text-sm">
-              {copied ? "Copied" : "Copy"}
-            </button>
-          )}
+          <div className="mt-3 flex items-center gap-3">
+            {result.ok && (
+              <button onClick={copy} className="btn-ghost text-sm">
+                {copied ? "Copied" : "Copy"}
+              </button>
+            )}
+            {result.source === "template" && (
+              <span className="text-xs text-ink/45">
+                Template draft. Add an AI key for a tailored version.
+              </span>
+            )}
+          </div>
         </div>
       )}
     </section>
