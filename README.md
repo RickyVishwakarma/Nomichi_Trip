@@ -31,48 +31,49 @@ place of it.
 
 ## What's in it
 
-There are three connected parts, a small dashboard, and one AI feature.
+Three connected parts, a small dashboard, and one AI feature.
 
-**Public enquiry page** (`/`). A calm, mobile-first page that lists the open
-trips and takes an enquiry. The trips are read straight from the database, so a
-trip created in admin shows up here on its own. The form asks for name, phone,
-email, the trip, who is travelling, a preferred month, and a free-text "what
-are you hoping this trip feels like". Phone and email are validated, and the
-empty, error, and success states are all handled. On a phone there is a sticky
-"Send an enquiry" bar so the form is always one tap away.
+**Public enquiry page** (`/`) — calm, mobile-first.
 
-**Team admin** (`/admin`), behind a real login. The lead list has search across
-name, email and phone, plus filters by status, trip and owner. The filters live
-in the URL, so a view like "Spiti, unassigned, new" is a link you can send to a
-colleague. Open a lead and you see everything they sent, a one-click pipeline
-(New, Contacted, Qualified, Vibe check sent, Confirmed, with Not a fit as the
-way out), a timestamped call log with a "next action", an owner you can assign,
-and an activity timeline that fills itself in. There are Call and WhatsApp
-buttons that deep-link to the traveller's number.
+- Lists the open trips, read straight from the database, so a trip created in
+  admin shows up here on its own.
+- Enquiry form: name, phone, email, trip, who is travelling, preferred month,
+  and a free-text "what are you hoping this trip feels like".
+- Phone and email validated. Empty, error and success states all handled.
+- A sticky "Send an enquiry" bar on mobile, so the form is one tap away.
 
-**Trips CMS** (`/admin/trips`). The team creates and edits trips here without
-touching code: name, destination, dates, price including GST, seats, a
-description, and an open or closed status. Open trips appear on the public page,
-closed ones do not. This is the piece that makes the whole thing real.
+**Team admin** (`/admin`) — behind a real login.
 
-**Dashboard** (`/admin`). Total leads, a count by pipeline stage, and leads per
-trip. The few numbers a team lead actually glances at over the first coffee.
+- Lead list with search (name, email, phone) and filters by status, trip and
+  owner. Filters live in the URL, so a view is a link you can send to a colleague.
+- Lead detail: everything they sent, a one-click pipeline (New, Contacted,
+  Qualified, Vibe check sent, Confirmed, with Not a fit as the way out).
+- A timestamped call log with a "next action", an owner you can assign, and an
+  activity timeline that fills itself in.
+- Call and WhatsApp buttons that deep-link to the traveller's number.
 
-**AI assist**, on each lead. Three tools, all server-side:
+**Trips CMS** (`/admin/trips`) — the team edits trips without touching code.
 
-- **Draft WhatsApp** writes a warm first message in the Nomichi voice from the
-  trip and what the traveller told us.
-- **Read the vibe** suggests whether someone looks like a fit for slow,
-  small-group travel, with a one-line reason. It is a suggestion, never an
-  automatic reject. That felt important.
-- **Summarise calls** turns the call log into one line: where this stands and
-  what to do next.
+- Name, destination, dates, price including GST, seats, description, open or
+  closed status.
+- Open trips appear on the public page, closed ones do not. This is the join
+  that makes the whole thing real.
 
-The AI runs through a small pipeline. If `ANTHROPIC_API_KEY` is set it uses
-Claude, otherwise Gemini if `GEMINI_API_KEY` is set, otherwise it falls back to
-a built-in template written in the same voice so the panel always gives the
-associate something usable. Template drafts are labelled as such in the UI. Drop
-in a working key and live generation just starts.
+**Dashboard** (`/admin`) — total leads, a count by pipeline stage, and leads per
+trip. The few numbers a team lead glances at over the first coffee.
+
+**AI assist** (on each lead) — three tools, all server-side:
+
+- **Draft WhatsApp** — a warm first message in the Nomichi voice, from the trip
+  and what the traveller told us.
+- **Read the vibe** — whether someone looks like a fit for slow, small-group
+  travel, with a one-line reason. A suggestion, never an automatic reject.
+- **Summarise calls** — the call log in one line: where this stands, what next.
+
+The AI picks a provider in order: Claude if `ANTHROPIC_API_KEY` is set, then
+Gemini if `GEMINI_API_KEY` is set, then a built-in template in the same voice so
+the panel always returns something usable. Template drafts are labelled in the
+UI. Add a working key and live generation just starts.
 
 ## The stack
 
