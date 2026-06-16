@@ -44,8 +44,20 @@ export default async function HomePage() {
 
       <TripsAndForm trips={trips} />
 
+      {/* App-like sticky enquiry bar on mobile. Pure anchor, no JS needed. */}
+      {trips.length > 0 && (
+        <div
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-cream/95 px-4 py-3 backdrop-blur sm:hidden"
+          style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 0.75rem)" }}
+        >
+          <a href="#enquiry" className="btn-primary w-full">
+            Send an enquiry
+          </a>
+        </div>
+      )}
+
       <footer className="border-t border-ink/10 bg-sand/10">
-        <div className="mx-auto flex w-full max-w-5xl flex-col items-start justify-between gap-3 px-5 py-8 text-sm text-ink/55 sm:flex-row sm:items-center">
+        <div className="mx-auto flex w-full max-w-5xl flex-col items-start justify-between gap-3 px-5 py-8 pb-24 text-sm text-ink/55 sm:flex-row sm:items-center sm:pb-8">
           <Wordmark subtle />
           <p>Nomichi Explorers Private Limited. Travel that finds you.</p>
         </div>

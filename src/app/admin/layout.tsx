@@ -15,7 +15,8 @@ export default async function AdminLayout({
   return (
     <div className="min-h-screen bg-cream">
       <AdminNav name={profile.full_name || profile.email} />
-      <main className="mx-auto w-full max-w-6xl px-5 py-8">{children}</main>
+      {/* Extra bottom padding on mobile so content clears the fixed tab bar. */}
+      <main className="mx-auto w-full max-w-6xl px-5 py-8 pb-28 sm:pb-8">{children}</main>
     </div>
   );
 }
