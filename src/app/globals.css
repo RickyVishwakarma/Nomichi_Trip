@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: theme("colors.cream");
+  color: theme("colors.ink");
+  font-feature-settings: "kern", "liga";
+}
+
+/* Reusable, on-brand component classes. Kept small and named for what they
+   are, so the markup stays readable. */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-rust text-cream hover:bg-rust/90;
+  }
+  .btn-ink {
+    @apply btn bg-ink text-cream hover:bg-ink/90;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink ring-1 ring-ink/15 hover:bg-ink/5;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink/80;
+  }
+  .field-input {
+    @apply w-full rounded-xl border border-ink/15 bg-cream px-4 py-2.5 text-ink placeholder:text-ink/35 outline-none transition focus:border-rust focus:ring-2 focus:ring-rust/20;
+  }
+  .field-error {
+    @apply mt-1 text-sm text-rust;
+  }
+  .card {
+    @apply rounded-2xl border border-ink/10 bg-white/70 shadow-card;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+}
