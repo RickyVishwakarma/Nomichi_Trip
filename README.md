@@ -6,8 +6,10 @@ to a confirmed seat without leaving the app or copy-pasting into a spreadsheet.
 
 Built for the Nomichi engineering intern assignment.
 
-- **Live app:** _add your Vercel URL here_
-- **Admin login:** _add the email and password you made (see "Make an admin account" below)_
+- **Live app:** https://nomichi-trip.vercel.app
+- **Admin login:** sign-in details are in the submission email (kept out of this
+  public repo on purpose). You can also make your own in seconds, see "Make an
+  admin account" below.
 
 ## How I read the brief
 
