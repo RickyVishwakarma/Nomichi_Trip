@@ -74,8 +74,14 @@ export async function getLeads(filters: LeadFilters = {}): Promise<LeadWithRelat
     query = query.eq("owner_id", filters.owner);
   }
   if (filters.q && filters.q.trim()) {
-    const term = `%${filters.q.trim()}%`;
-    query = query.or(`name.ilike.${term},email.ilike.${term},phone.ilike.${term}`);
+    // Strip characters that have special meaning in a PostgREST `or` filter
+    // (comma separates conditions, parens group, * is the wildcard) so a
+    // search like "a, b" or "(test)" cannot break the query.
+    const clean = filters.q.trim().replace(/[,()*]/g, " ").trim();
+    if (clean) {
+      const term = `%${clean}%`;
+      query = query.or(`name.ilike.${term},email.ilike.${term},phone.ilike.${term}`);
+    }
   }
 
   const { data, error } = await query;
